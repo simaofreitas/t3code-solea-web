@@ -1,20 +1,21 @@
 # T3 Code web client (Solea build)
 
-A prebuilt web client from the Solea fork of [T3 Code](https://github.com/pingdotgg/t3code), with the Solea Guide, pipeline and review views. Drop it into your own `t3` server and open it in the browser as usual.
+A prebuilt web client from the Solea fork of [T3 Code](https://github.com/pingdotgg/t3code), with the Solea Guide, pipeline and review views. It replaces the web app your own `t3` server serves, so you keep your server, data and agents.
 
-Built from `t3` 0.1.15, commit `aac8797517`. Source maps are left out.
+Built for **T3 Code 0.1.16**. The client and server must be the same version: check yours with `t3 --version`. Source maps are left out.
 
 ## Install
 
-You need the npm build of the `t3` server. The desktop app packs its client inside `app.asar`, so it can't be swapped this way.
+This works with the `t3` CLI, installed with `curl -fsSL https://t3.codes/install.sh | sh` or through npm. The desktop app packs its client inside `app.asar`, so it can't be swapped this way.
+
+Run `t3 --version` once so the 0.1.16 runtime is downloaded, then:
 
 ```sh
-npm install -g t3@0.1.15
 git clone --depth 1 https://github.com/simaofreitas/t3code-solea-web /tmp/t3code-solea-web
 
-T3_DIST="$(npm root -g)/t3/dist"
-mv "$T3_DIST/client" "$T3_DIST/client.orig"
-cp -R /tmp/t3code-solea-web/client "$T3_DIST/client"
+RUNTIME="${T3CODE_HOME:-$HOME/.t3}/runtime/versions/0.1.16"
+mv "$RUNTIME/client" "$RUNTIME/client.orig"
+cp -R /tmp/t3code-solea-web/client "$RUNTIME/client"
 ```
 
 Restart `t3` and reload the page.
@@ -22,8 +23,8 @@ Restart `t3` and reload the page.
 ## Undo
 
 ```sh
-T3_DIST="$(npm root -g)/t3/dist"
-rm -rf "$T3_DIST/client" && mv "$T3_DIST/client.orig" "$T3_DIST/client"
+RUNTIME="${T3CODE_HOME:-$HOME/.t3}/runtime/versions/0.1.16"
+rm -rf "$RUNTIME/client" && mv "$RUNTIME/client.orig" "$RUNTIME/client"
 ```
 
-Updating `t3` also puts the stock client back.
+Updating `t3` to a new version also brings back the stock client, because each version has its own runtime folder.
